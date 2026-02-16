@@ -1,0 +1,28 @@
+services:
+  product-service:
+    build:
+      context: ./product-service
+      dockerfile: Dockerfile
+    container_name: product-service
+    ports:
+      - "8081:8081"
+    networks:
+      - challenge-network
+
+  sales-service:
+    build:
+      context: ./sales-service
+      dockerfile: Dockerfile
+    container_name: sales-service
+    ports:
+      - "8082:8082"
+    environment:
+      - PRODUCT_SERVICE_URL=http://product-service:8081/api/products
+    depends_on:
+      - product-service
+    networks:
+      - challenge-network
+
+networks:
+  challenge-network:
+    driver: bridge
